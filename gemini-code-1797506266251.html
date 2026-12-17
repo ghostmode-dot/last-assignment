@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-2 창의컴퓨팅 12주차 최종 요약 보고서.hwp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      background: #f1f3f5;
+      color: #111827;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.6s ease;
+    }
+
+    body.broken {
+      overflow: hidden;
+      background: #e5e7eb;
+    }
+
+    body.cosmos {
+      overflow: hidden;
+      background: #04050c;
+      color: #f8fafc;
+    }
+
+    /* Phase 1: 지루한 보고서 */
+    #report-wrapper {
+      max-width: 780px;
+      margin: 40px auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 56px 52px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      position: relative;
+      z-index: 10;
+    }
+
+    .report-meta {
+      font-size: 12px;
+      color: #64748b;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .report-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .report-sub {
+      font-size: 13px;
+      color: #475569;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-box {
+      margin-bottom: 22px;
+      line-height: 1.75;
+      font-size: 14.5px;
+      color: #1f2937;
+    }
+
+    .section-box h2 {
+      font-size: 16px;
+      font-weight: 700;
+      border-left: 4px solid #111827;
+      padding-left: 10px;
+      margin-bottom: 8px;
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 24px;
+      font-size: 13px;
+    }
+
+    .report-table th, .report-table td {
+      border: 1px solid #94a3b8;
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    .report-table th {
+      background: #e2e8f0;
+      font-weight: 700;
+    }
+
+    .boring-btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .boring-btn {
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid #111827;
+      background: #111827;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .boring-btn.secondary {
+      background: #ffffff;
+      color: #111827;
+    }
+
+    .boring-btn:hover { opacity: 0.85; }
+
+    /* 물리 엔진 조각 */
+    .falling-piece {
+      position: fixed;
+      z-index: 20;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 8px 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      will-change: transform;
+    }
+    .falling-piece:active { cursor: grabbing; }
+
+    /* Phase 2: 고장 오버레이 */
+    #chaos-ui {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .banner-rip {
+      background: #ff2e63;
+      color: #fff;
+      font-size: clamp(1.3rem, 3.4vw, 2.3rem);
+      font-weight: 900;
+      padding: 14px 26px;
+      transform: rotate(-3deg);
+      box-shadow: 0 12px 30px rgba(255, 46, 99, 0.35);
+      border: 3px dashed #fff;
+      margin-bottom: 14px;
+      animation: shakeBanner 0.5s ease;
+    }
+
+    .chaos-sub {
+      background: rgba(17, 24, 39, 0.9);
+      color: #fde047;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    @keyframes shakeBanner {
+      0%, 100% { transform: rotate(-3deg) translateX(0); }
+      25% { transform: rotate(-5deg) translateX(-10px); }
+      75% { transform: rotate(-1deg) translateX(10px); }
+    }
+
+    #runaway-btn {
+      position: fixed;
+      pointer-events: auto;
+      z-index: 60;
+      padding: 12px 22px;
+      background: #111827;
+      color: #fde047;
+      border: 2px solid #fde047;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transition: left 0.16s ease-out, top 0.16s ease-out, transform 0.15s ease;
+      display: none;
+    }
+
+    #secret-switch {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      pointer-events: auto;
+      z-index: 65;
+      background: #fff;
+      border: 1px dashed #64748b;
+      color: #475569;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+    }
+    #secret-switch:hover {
+      background: #111827;
+      color: #fff;
+      border-style: solid;
+    }
+
+    /* Phase 3: 우주 엔딩 */
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: none;
+    }
+
+    #ending-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 1.1s ease;
+    }
+
+    #ending-screen.visible { opacity: 1; }
+
+    .ending-symbol {
+      font-family: 'Gowun Batang', serif;
+      font-size: 3.4rem;
+      color: #fde68a;
+      text-shadow: 0 0 28px rgba(253, 230, 138, 0.6);
+      margin-bottom: 10px;
+    }
+
+    .ending-title {
+      font-family: 'Gowun Batang', serif;
+      font-size: clamp(1.7rem, 4vw, 2.7rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 20%, #c7d2fe 60%, #fbcfe8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .ending-desc {
+      max-width: 560px;
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+    }
+
+    .ending-btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ending-btn {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(165, 180, 252, 0.55);
+      background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .ending-btn:hover {
+      transform: translateY(-2px);
+      border-color: #f472b6;
+    }
+
+    @media (max-width: 640px) {
+      #report-wrapper { margin: 14px; padding: 28px 20px; }
+      .report-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Phase 1: 지극히 평범하고 딱딱한 보고서 -->
+  <main id="report-wrapper">
+    <div class="report-meta" data-fall="true">
+      <span>과목: 창의컴퓨팅 (2026학년도 2학기)</span>
+      <span>문서번호: REPORT-12W-FINAL</span>
+    </div>
+
+    <h1 class="report-title" data-fall="true">12주 활동 요약 보고서 및 아카이브</h1>
+    <p class="report-sub" data-fall="true">※ 본 문서는 성실하고 정갈한 포트폴리오 형식으로 작성되었습니다.</p>
+
+    <section class="section-box" data-fall="true">
+      <h2>1. 개요 및 작성 목적</h2>
+      <p>
+        본 보고서는 1주차부터 12주차까지 진행한 AI 활용 실습, 웹앱 제작, 영화 감상, 수능 채점 실험을
+        체계적으로 정리하여 제출하기 위한 문서입니다.
+      </p>
+    </section>
+
+    <table class="report-table" data-fall="true">
+      <thead>
+        <tr>
+          <th>주차</th>
+          <th>주요 활동</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1~2주차</td>
+          <td>일상 검증 및 첫 웹앱(체크리스트) 제작</td>
+          <td>정리 완료</td>
+        </tr>
+        <tr>
+          <td>3~6주차</td>
+          <td>컴퓨팅 철학 정리 및 비행선 게임 구현</td>
+          <td>정리 완료</td>
+        </tr>
+        <tr>
+          <td>9~11주차</td>
+          <td>《이미테이션 게임》 감상 및 2027 수능 AI 실험</td>
+          <td>정리 완료</td>
+        </tr>
+        <tr>
+          <td>12주차</td>
+          <td>고흐 영감 리믹스 및 최종 보고서 제출</td>
+          <td>검토 대기</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section class="section-box" data-fall="true">
+      <h2>2. 결론</h2>
+      <p>
+        한 학기 동안 정말 많은 것을 배웠습니다. 앞으로도 꾸준히 기록하고 정리하여 더 완성도 높은
+        포트폴리오를 만들어 나가겠습니다. 감사합니다.
+      </p>
+    </section>
+
+    <div class="boring-btn-row">
+      <button class="boring-btn" id="trigger-crash">보고서 정독 시작하기</button>
+      <button class="boring-btn secondary" id="trigger-crash-2">최종 제출 확인</button>
+    </div>
+  </main>
+
+  <!-- Phase 2: 고장 난 화면 -->
+  <div id="chaos-ui">
+    <div class="banner-rip">교수님, 이거 진짜 읽으실 건 아니죠?</div>
+    <div class="chaos-sub" id="chaos-hint">↑ 쏟아진 보고서 조각은 마우스로 던질 수 있습니다. (A+ 주시면 복구해 드립니다)</div>
+  </div>
+  <button id="runaway-btn">🛠️ 보고서 복구하기</button>
+  <button id="secret-switch">…진짜 과제 보기 (비밀 스위치)</button>
+
+  <!-- Phase 3: 반전 우주 엔딩 -->
+  <canvas id="cosmos-canvas"></canvas>
+  <section id="ending-screen">
+    <div class="ending-symbol">ℵ</div>
+    <h1 class="ending-title">정리된 척 그만하고, 진짜를 보여드릴게요</h1>
+    <p class="ending-desc">
+      사실 깔끔하게 정리된 포트폴리오를 내는 건 너무 쉬웠습니다.<br>
+      이번엔 틀을 부수는 재미 자체를 과제물로 가져왔습니다.<br><br>
+      <strong>화면을 클릭하거나 마우스를 움직여 보세요.</strong><br>
+      부서진 보고서 대신, 별빛과 피아노 선율이 응답합니다.
+    </p>
+    <div class="ending-btn-row">
+      <button class="ending-btn" id="sound-toggle">🎹 우주 피아노 켜기</button>
+      <button class="ending-btn" id="replay-btn">↺ 다시 보고서 부수기</button>
+    </div>
+  </section>
+
+  <script>
+    /* ================= 오디오 효과 (Web Audio API) ================= */
+    let audioCtx = null;
+    let pianoTimer = null;
+    let pianoStep = 0;
+    let isPianoOn = false;
+
+    function getAudioCtx() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playCrashSound() {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        [240, 180, 110, 75].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = i % 2 === 0 ? 'sawtooth' : 'square';
+          osc.frequency.setValueAtTime(freq, now + i * 0.04);
+          osc.frequency.exponentialRampToValueAtTime(42, now + i * 0.04 + 0.25);
+          gain.gain.setValueAtTime(0.06, now + i * 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.04 + 0.26);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.04);
+          osc.stop(now + i * 0.04 + 0.28);
+        });
+      } catch (e) {}
+    }
+
+    function playBoingSound() {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      } catch (e) {}
+    }
+
+    const PIANO_BARS = [
+      [261.63, 392.00, 493.88, 587.33, 659.25, 493.88, 392.00, 329.63],
+      [220.00, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63],
+      [174.61, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 261.63],
+      [196.00, 293.66, 392.00, 440.00, 493.88, 440.00, 392.00, 293.66]
+    ];
+
+    function playPianoNote(customFreq) {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const bar = Math.floor(pianoStep / 8) % PIANO_BARS.length;
+        const freq = customFreq || PIANO_BARS[bar][pianoStep % 8];
+
+        const osc = ctx.createOscillator();
+        const sub = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(freq * 2, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1150, now);
+        filter.frequency.exponentialRampToValueAtTime(320, now + 1.8);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.055, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+
+        const subGain = ctx.createGain();
+        subGain.gain.setValueAtTime(0.2, now);
+
+        osc.connect(filter);
+        sub.connect(subGain);
+        subGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        sub.start(now);
+        osc.stop(now + 2.2);
+        sub.stop(now + 2.2);
+        if (!customFreq) pianoStep++;
+      } catch (e) {}
+    }
+
+    function startPiano() {
+      if (pianoTimer) clearInterval(pianoTimer);
+      isPianoOn = true;
+      playPianoNote();
+      pianoTimer = setInterval(() => playPianoNote(), 560);
+      document.getElementById('sound-toggle').textContent = '🔊 우주 피아노 끄기';
+    }
+
+    function stopPiano() {
+      if (pianoTimer) { clearInterval(pianoTimer); pianoTimer = null; }
+      isPianoOn = false;
+      document.getElementById('sound-toggle').textContent = '🎹 우주 피아노 켜기';
+    }
+
+    /* ================= Phase 1 -> Phase 2 (붕괴 물리 엔진) ================= */
+    let phase = 1;
+    let pieces = [];
+    let physicsRAF = null;
+    let runawayCount = 0;
+
+    const reportWrapper = document.getElementById('report-wrapper');
+    const chaosUI = document.getElementById('chaos-ui');
+    const chaosHint = document.getElementById('chaos-hint');
+    const runawayBtn = document.getElementById('runaway-btn');
+    const secretSwitch = document.getElementById('secret-switch');
+
+    const RUNAWAY_TAUNTS = [
+      '어허, 못 누르죠?',
+      '제출 버튼 도망감 🏃',
+      'A+ 주시면 멈춤',
+      '아직 더 부숴야 해요',
+      '진짜 잡아보시게요?'
+    ];
+
+    function triggerCollapse() {
+      if (phase !== 1) return;
+      phase = 2;
+      playCrashSound();
+
+      const targets = Array.from(reportWrapper.querySelectorAll('[data-fall="true"]'));
+      targets.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const clone = el.cloneNode(true);
+        clone.classList.add('falling-piece');
+        clone.style.width = `${rect.width}px`;
+        clone.style.left = `${rect.left}px`;
+        clone.style.top = `${rect.top}px`;
+        document.body.appendChild(clone);
+
+        const body = {
+          el: clone,
+          x: rect.left,
+          y: rect.top,
+          w: rect.width,
+          h: rect.height,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -2 - Math.random() * 4,
+          rot: 0,
+          vrot: (Math.random() - 0.5) * 4,
+          dragging: false
+        };
+
+        let lastX = 0, lastY = 0;
+        clone.addEventListener('pointerdown', e => {
+          body.dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          clone.setPointerCapture(e.pointerId);
+        });
+        clone.addEventListener('pointermove', e => {
+          if (!body.dragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          body.x += dx;
+          body.y += dy;
+          body.vx = dx * 0.85;
+          body.vy = dy * 0.85;
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+        clone.addEventListener('pointerup', () => { body.dragging = false; });
+        pieces.push(body);
+      });
+
+      reportWrapper.style.display = 'none';
+      document.body.classList.add('broken');
+      chaosUI.style.display = 'flex';
+      runawayBtn.style.display = 'block';
+      runawayBtn.style.left = `${window.innerWidth / 2 - 80}px`;
+      runawayBtn.style.top = `${window.innerHeight * 0.62}px`;
+      secretSwitch.style.display = 'block';
+
+      stepPhysics();
+    }
+
+    function stepPhysics() {
+      if (phase !== 2) return;
+      const g = 0.52;
+      const bounce = 0.58;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      pieces.forEach(p => {
+        if (!p.dragging) {
+          p.vy += g;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+
+          if (p.y + p.h > vh - 8) {
+            p.y = vh - 8 - p.h;
+            p.vy *= -bounce;
+            p.vx *= 0.88;
+            p.vrot *= 0.82;
+          }
+          if (p.x < 4) { p.x = 4; p.vx *= -bounce; }
+          if (p.x + p.w > vw - 4) { p.x = vw - 4 - p.w; p.vx *= -bounce; }
+        }
+        p.el.style.left = `${p.x}px`;
+        p.el.style.top = `${p.y}px`;
+        p.el.style.transform = `rotate(${p.rot}deg)`;
+      });
+      physicsRAF = requestAnimationFrame(stepPhysics);
+    }
+
+    function dodgeButton() {
+      if (phase !== 2) return;
+      runawayCount++;
+      playBoingSound();
+      if (runawayCount >= 6) {
+        enterCosmos();
+        return;
+      }
+      const pad = 80;
+      const nx = pad + Math.random() * Math.max(40, window.innerWidth - 220);
+      const ny = pad + Math.random() * Math.max(40, window.innerHeight - 160);
+      runawayBtn.style.left = `${nx}px`;
+      runawayBtn.style.top = `${ny}px`;
+      runawayBtn.textContent = RUNAWAY_TAUNTS[runawayCount % RUNAWAY_TAUNTS.length];
+      chaosHint.textContent = `(${runawayCount}/6) 잡힐 듯 말 듯… 오른쪽 아래 비밀 스위치도 있습니다!`;
+    }
+
+    runawayBtn.addEventListener('pointerenter', dodgeButton);
+    runawayBtn.addEventListener('click', enterCosmos);
+    secretSwitch.addEventListener('click', enterCosmos);
+
+    document.getElementById('trigger-crash').addEventListener('click', triggerCollapse);
+    document.getElementById('trigger-crash-2').addEventListener('click', triggerCollapse);
+
+    let scrollTriggered = false;
+    window.addEventListener('scroll', () => {
+      if (phase === 1 && !scrollTriggered && window.scrollY > 90) {
+        scrollTriggered = true;
+        triggerCollapse();
+      }
+    });
+
+    /* ================= Phase 3: 별빛 우주 엔딩 ================= */
+    const cosmosCanvas = document.getElementById('cosmos-canvas');
+    const cCtx = cosmosCanvas.getContext('2d');
+    const endingScreen = document.getElementById('ending-screen');
+    let stars = [];
+    let sparkles = [];
+    let cosmosRAF = null;
+
+    function resizeCosmos() {
+      cosmosCanvas.width = window.innerWidth;
+      cosmosCanvas.height = window.innerHeight;
+    }
+
+    function enterCosmos() {
+      if (phase === 3) return;
+      phase = 3;
+      if (physicsRAF) cancelAnimationFrame(physicsRAF);
+
+      pieces.forEach(p => p.el.remove());
+      pieces = [];
+      chaosUI.style.display = 'none';
+      runawayBtn.style.display = 'none';
+      secretSwitch.style.display = 'none';
+
+      document.body.classList.remove('broken');
+      document.body.classList.add('cosmos');
+
+      resizeCosmos();
+      cosmosCanvas.style.display = 'block';
+      stars = Array.from({ length: 160 }, () => ({
+        x: Math.random() * cosmosCanvas.width,
+        y: Math.random() * cosmosCanvas.height,
+        r: Math.random() * 2 + 0.5,
+        a: Math.random(),
+        da: (Math.random() - 0.5) * 0.02
+      }));
+
+      endingScreen.style.display = 'flex';
+      requestAnimationFrame(() => endingScreen.classList.add('visible'));
+      startPiano();
+      renderCosmos();
+    }
+
+    function renderCosmos() {
+      if (phase !== 3) return;
+      const w = cosmosCanvas.width;
+      const h = cosmosCanvas.height;
+
+      const grad = cCtx.createRadialGradient(w / 2, h / 2, 20, w / 2, h / 2, Math.max(w, h) * 0.75);
+      grad.addColorStop(0, '#161f47');
+      grad.addColorStop(0.55, '#090d20');
+      grad.addColorStop(1, '#04050c');
+      cCtx.fillStyle = grad;
+      cCtx.fillRect(0, 0, w, h);
+
+      stars.forEach(s => {
+        s.a += s.da;
+        if (s.a <= 0.15 || s.a >= 1) s.da *= -1;
+        cCtx.fillStyle = `rgba(226, 232, 255, ${s.a})`;
+        cCtx.beginPath();
+        cCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        cCtx.fill();
+      });
+
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const sp = sparkles[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.life -= 0.02;
+        cCtx.fillStyle = `rgba(${sp.color}, ${Math.max(0, sp.life)})`;
+        cCtx.beginPath();
+        cCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        cCtx.fill();
+        if (sp.life <= 0) sparkles.splice(i, 1);
+      }
+
+      cosmosRAF = requestAnimationFrame(renderCosmos);
+    }
+
+    function spawnSparkle(x, y, count = 10) {
+      const palette = ['252,211,77', '244,114,182', '165,180,252', '255,255,255'];
+      for (let i = 0; i < count; i++) {
+        sparkles.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 3.8,
+          vy: (Math.random() - 0.5) * 3.8,
+          r: Math.random() * 2.6 + 1,
+          life: 1,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+    }
+
+    window.addEventListener('resize', resizeCosmos);
+    window.addEventListener('pointermove', e => {
+      if (phase === 3) spawnSparkle(e.clientX, e.clientY, 2);
+    });
+    window.addEventListener('pointerdown', e => {
+      if (phase === 3 && e.target.tagName !== 'BUTTON') {
+        spawnSparkle(e.clientX, e.clientY, 18);
+        const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 659.25];
+        playPianoNote(notes[Math.floor(Math.random() * notes.length)]);
+      }
+    });
+
+    document.getElementById('sound-toggle').addEventListener('click', () => {
+      if (isPianoOn) stopPiano();
+      else startPiano();
+    });
+
+    document.getElementById('replay-btn').addEventListener('click', () => {
+      window.location.reload();
+    });
+  </script>
+</body>
+</html>
